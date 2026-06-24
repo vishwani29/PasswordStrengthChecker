@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShieldCheck - Password Strength Analyzer</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(to right,#020617,#071b3d,#012b3d);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+.container{
+width:1000px;
+}
+
+h1{
+text-align:center;
+font-size:60px;
+color:#19b6ff;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+font-size:18px;
+color:#cfcfcf;
+margin-bottom:10px;
+}
+
+.desc{
+text-align:center;
+color:gray;
+max-width:700px;
+margin:auto;
+margin-bottom:40px;
+}
+
+.card{
+background:#111827;
+border-radius:25px;
+padding:40px;
+display:flex;
+justify-content:space-between;
+gap:40px;
+box-shadow:0 0 20px rgba(0,255,255,.15);
+}
+
+.left{
+width:60%;
+}
+
+.right{
+width:35%;
+background:#1f2937;
+padding:30px;
+border-radius:20px;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+.input-box{
+position:relative;
+}
+
+input{
+width:100%;
+padding:18px;
+background:black;
+border:2px solid cyan;
+border-radius:15px;
+font-size:28px;
+color:white;
+outline:none;
+}
+
+.eye{
+position:absolute;
+right:20px;
+top:18px;
+cursor:pointer;
+font-size:25px;
+}
+
+.level{
+margin-top:20px;
+font-size:28px;
+}
+
+#status{
+color:red;
+}
+
+.progress{
+height:12px;
+background:#333;
+border-radius:20px;
+margin-top:10px;
+overflow:hidden;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:red;
+transition:.3s;
+}
+
+ul{
+list-style:none;
+margin-top:30px;
+line-height:45px;
+font-size:20px;
+color:#ccc;
+}
+
+li.valid{
+color:#00ff7f;
+}
+
+.tip-title{
+color:#00cfff;
+margin-bottom:20px;
+font-size:30px;
+}
+
+.right p{
+margin-bottom:25px;
+color:#d5d5d5;
+line-height:1.6;
+}
+
+footer{
+text-align:center;
+margin-top:50px;
+color:#bbb;
+font-size:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>ShieldCheck</h1>
+<p class="subtitle">Advanced Password Strength Analyzer</p>
+<p class="desc">
+Cybercriminals use sophisticated brute-force attacks to crack weak passwords in seconds.
+ShieldCheck helps you build resilient defenses for your digital identity.
+</p>
+
+<div class="card">
+
+<div class="left">
+
+<h2>🛡 Security Check</h2>
+
+<div class="input-box">
+<input type="password" id="password" placeholder="Enter password to analyze...">
+<span class="eye" onclick="toggle()">👁</span>
+</div>
+
+<div class="level">
+Security Level: <span id="status">Empty</span>
+<span style="float:right" id="percent">0%</span>
+</div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<ul>
+<li id="len">○ Minimum 8 characters</li>
+<li id="upper">○ At least one uppercase letter (A-Z)</li>
+<li id="lower">○ At least one lowercase letter (a-z)</li>
+<li id="number">○ At least one number (0-9)</li>
+<li id="special">○ At least one special character (!@#$%^&*)</li>
+</ul>
+
+</div>
+
+<div class="right">
+<div class="tip-title">💡 Security Tips</div>
+
+<p><b>Avoid Personal Info:</b> Don't use names, birthdays, or phone numbers.</p>
+
+<p><b>Use Passphrases:</b> Long phrases are harder to crack than random words.</p>
+
+<p><b>Unique for every account:</b> Never reuse passwords across multiple platforms.</p>
+
+<p><b>Enable MFA:</b> Even a strong password should be backed by Multi-Factor Authentication.</p>
+
+</div>
+
+</div>
+
+<footer>
+Developed for Cybersecurity Awareness and Education © 2024
+</footer>
+
+</div>
+
+<script>
+const password=document.getElementById("password");
+
+password.addEventListener("input",function(){
+
+let pass=password.value;
+let score=0;
+
+if(pass.length>=8){
+score++;
+document.getElementById("len").classList.add("valid");
+}else{
+document.getElementById("len").classList.remove("valid");
+}
+
+if(/[A-Z]/.test(pass)){
+score++;
+document.getElementById("upper").classList.add("valid");
+}else{
+document.getElementById("upper").classList.remove("valid");
+}
+
+if(/[a-z]/.test(pass)){
+score++;
+document.getElementById("lower").classList.add("valid");
+}else{
+document.getElementById("lower").classList.remove("valid");
+}
+
+if(/[0-9]/.test(pass)){
+score++;
+document.getElementById("number").classList.add("valid");
+}else{
+document.getElementById("number").classList.remove("valid");
+}
+
+if(/[!@#$%^&*]/.test(pass)){
+score++;
+document.getElementById("special").classList.add("valid");
+}else{
+document.getElementById("special").classList.remove("valid");
+}
+
+let percent=score*20;
+
+document.getElementById("percent").innerHTML=percent+"%";
+document.getElementById("bar").style.width=percent+"%";
+
+if(pass==""){
+document.getElementById("status").innerHTML="Empty";
+document.getElementById("status").style.color="red";
+document.getElementById("bar").style.background="red";
+}
+else if(score<=2){
+document.getElementById("status").innerHTML="Weak";
+document.getElementById("status").style.color="red";
+document.getElementById("bar").style.background="red";
+}
+else if(score<=4){
+document.getElementById("status").innerHTML="Medium";
+document.getElementById("status").style.color="orange";
+document.getElementById("bar").style.background="orange";
+}
+else{
+document.getElementById("status").innerHTML="Strong";
+document.getElementById("status").style.color="#00ff7f";
+document.getElementById("bar").style.background="#00ff7f";
+}
+
+});
+
+function toggle(){
+let x=document.getElementById("password");
+
+if(x.type==="password"){
+x.type="text";
+}else{
+x.type="password";
+}
+}
+</script>
+
+</body>
+</html>
